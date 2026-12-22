@@ -497,8 +497,20 @@ container allows you to execute the following *documented commands*:
   Starts a worker server. Also, this is the command that will be
   executed if no arguments are passed to the entrypoint.
 
-  **IMPORTANT NOTE: For each worker database instance, you must start
-  exactly one container with this command.**
+  **For each worker database instance, run exactly one container
+  using either `worker` or `turn_roller`. Never run both for the same
+  database.**
+
+* `turn_roller`
+
+  Rolls worker turns, processes dispatchings and runs all worker
+  table scanners. Run `consume_messages`, `consume_internal_messages`,
+  `flush_all`, `fetch_debtor_infos` and `trigger_transfers` in separate
+  containers for the same worker database. The solver is still required.
+
+  Use this mode in place of `worker` when deploying these services
+  separately. It skips their startup even when their process counts
+  are nonzero.
 
 * `webserver`
 
