@@ -154,8 +154,12 @@ case $1 in
         shift
         exec flask swpt_trade flush_messages $signal_name "$@"
         ;;
-    worker)
-        # Spawns all the necessary worker processes in one container.
+    worker | turn_roller)
+        if [ "$1" = "worker" ]; then
+            export SWPT_START_EXTRA_SERVICES=true
+        else
+            export SWPT_START_EXTRA_SERVICES=false
+        fi
         exec supervisord -c "$APP_ROOT_DIR/supervisord-worker.conf"
         ;;
     solver)
